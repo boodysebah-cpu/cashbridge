@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء حساب</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid #ddd; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>حساب جديد</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="اختر اسم مستخدم" required>
+            <input type="password" name="password" placeholder="اختر كلمة مرور" required>
+            <button type="submit">تسجيل</button>
+        </form>
+        <a href="/login" style="font-size: 13px;">لديك حساب بالفعل؟</a>
+    </div>
+</body>
+</html>

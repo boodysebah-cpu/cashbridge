@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سجل العمليات</title>
+    <style>
+        body { font-family: sans-serif; background: #f8fafc; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .tx-item { border-bottom: 1px solid #eee; padding: 15px 0; display: flex; justify-content: space-between; align-items: center; }
+        .status-Pending { color: #f59e0b; font-weight: bold; }
+        .status-Approved { color: #10b981; font-weight: bold; }
+        .status-Rejected { color: #ef4444; font-weight: bold; }
+        .type-Deposit { color: #1e293b; }
+        .type-Withdraw { color: #64748b; }
+        .date { font-size: 11px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>📜 سجل عملياتك المالية</h3>
+        {% for t in txs %}
+        <div class="tx-item">
+            <div>
+                <span class="type-{{ t.type }}">
+                    {{ '➕ إيداع رصيد' if t.type == 'Deposit' else '💸 سحب أموال' }}
+                </span>
+                <div class="date">{{ t.timestamp.strftime('%Y-%m-%d %H:%M') }}</div>
+            </div>
+            <div style="text-align: left;">
+                <div style="font-weight: bold;">{{ t.amount }} EGP</div>
+                <span class="status-{{ t.status }}">
+                    {{ 'قيد المراجعة' if t.status == 'Pending' else ('تم القبول ✅' if t.status == 'Approved' else 'تم الرفض ❌') }}
+                </span>
+            </div>
+        </div>
+        {% endfor %}
+        {% if not txs %} <p style="text-align: center;">لا توجد عمليات سابقة.</p> {% endif %}
+        <br><a href="/" style="text-decoration: none; color: #6366f1;">🏠 العودة للرئيسية</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | CashBridge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 40px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 350px; text-align: center; border: 1px solid #e2e8f0; }
+        h2 { color: #6366f1; margin-bottom: 10px; }
+        input { width: 100%; padding: 14px; margin: 10px 0; border-radius: 12px; border: 1px solid #ddd; box-sizing: border-box; font-size: 15px; outline: none; transition: 0.3s; }
+        input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        .btn-login { width: 100%; padding: 14px; background: #6366f1; color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 16px; margin-top: 10px; transition: 0.3s; }
+        .btn-login:hover { background: #4f46e5; transform: translateY(-2px); }
+        
+        /* تنسيق رابط الواتساب */
+        .forgot-pass { 
+            display: inline-block; 
+            margin-top: 20px; 
+            color: #64748b; 
+            font-size: 13px; 
+            text-decoration: none; 
+            padding: 8px 15px;
+            border-radius: 8px;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+        .forgot-pass:hover { color: #25d366; background: #ecfdf5; }
+        
+        .signup-link { margin-top: 25px; font-size: 14px; color: #475569; border-top: 1px solid #f1f5f9; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card animate__animated animate__fadeInDown">
+        <h2>دخول الحساب</h2>
+        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 25px;">أهلاً بك مجدداً في كاش بريدج</p>
+        
+        <form method="POST">
+            <input type="text" name="username" placeholder="اسم المستخدم" required>
+            <input type="password" name="password" placeholder="كلمة المرور" required>
+            <button type="submit" class="btn-login">دخول الآن</button>
+        </form>
+
+        <a href="https://api.whatsapp.com/send?phone=201097622930&text=أهلاً كاش بريدج، لقد نسيت كلمة السر الخاصة بحسابي وأحتاج للمساعدة." 
+           target="_blank" 
+           class="forgot-pass">
+            نسيت بيانات حسابك؟ تواصل مع الدعم 🛠️
+        </a>
+
+        <div class="signup-link">
+            ليس لديك حساب؟ <a href="/signup" style="color: #6366f1; font-weight: bold; text-decoration: none;">سجل مجاناً</a>
+        </div>
+    </div>
+
+</body>
+</html>

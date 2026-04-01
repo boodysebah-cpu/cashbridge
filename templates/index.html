@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashBridge | لوحة التحكم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background-color: #f1f5f9; 
+            margin: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 95%;
+            max-width: 900px;
+            justify-content: center;
+        }
+        /* كارت الحساب الرئيسي */
+        .main-card { 
+            background: white; 
+            flex: 1;
+            min-width: 350px;
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+            text-align: center; 
+        }
+        /* شريط المعلومات الجانبي */
+        .info-sidebar {
+            width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: right;
+        }
+        .balance-box { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: white; padding: 25px; border-radius: 20px; margin-bottom: 20px;
+        }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; }
+        .btn { 
+            padding: 12px; border-radius: 12px; text-decoration: none; 
+            font-weight: bold; transition: 0.3s; text-align: center;
+        }
+        .btn-deposit { background: var(--primary); color: white; }
+        .btn-withdraw { border: 2px solid var(--primary); color: var(--primary); }
+        .btn-history { background: #f1f5f9; color: #475569; }
+
+        /* ستايل قسم الدعم والرسوم */
+        .info-section { margin-bottom: 20px; }
+        .info-title { 
+            font-weight: bold; color: var(--dark); 
+            border-bottom: 2px solid #f1f5f9; 
+            padding-bottom: 8px; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .info-item { font-size: 14px; color: #64748b; margin-bottom: 5px; }
+        .contact-links { display: flex; gap: 10px; margin-top: 10px; }
+        .social-btn {
+            flex: 1; padding: 10px; border-radius: 10px; text-align: center;
+            color: white; text-decoration: none; font-size: 14px; font-weight: bold;
+        }
+        .whatsapp { background: #25d366; }
+        .telegram { background: #0088cc; }
+
+        @media (max-width: 768px) {
+            .info-sidebar { width: 100%; order: 2; }
+            .main-card { order: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container animate__animated animate__fadeIn">
+        
+        <div class="main-card">
+            <h3 style="color: var(--dark)">أهلاً بك، {{ user.username }} 👋</h3>
+            <div class="balance-box">
+                <div style="font-size: 14px; opacity: 0.9;">رصيدك الحالي</div>
+                <div style="font-size: 36px; font-weight: 800;">{{ "{:,.2f}".format(user.balance) }}</div>
+                <div style="font-size: 12px;">جنيه مصري</div>
+            </div>
+
+            <div class="btn-group">
+                <a href="/deposit" class="btn btn-deposit">➕ شحن رصيد</a>
+                <a href="/withdraw" class="btn btn-withdraw">💸 سحب أموال</a>
+                <a href="/history" class="btn btn-history">📜 سجل العمليات</a>
+            </div>
+
+            {% if user.is_admin %}
+                <a href="/admin" style="display:block; margin-top:15px; color:#ef4444; font-weight:bold; text-decoration:none;">⚙️ لوحة الإدارة</a>
+            {% endif %}
+            <a href="/logout" style="display:block; margin-top:15px; color:#94a3b8; text-decoration:none; font-size:13px;">تسجيل الخروج</a>
+        </div>
+
+        <div class="info-sidebar">
+            <div class="info-section">
+                <div class="info-title"><i class="fas fa-percentage"></i> الرسوم والوقت</div>
+                <div class="info-item">• رسوم الإيداع: <strong>0%</strong> (مجاناً)</div>
+                <div class="info-item">• رسوم السحب: <strong>2%</strong> بحد أدنى 5ج</div>
+                <div class="info-item">• وقت تنفيذ الطلب: <strong>5 دقائق - ساعتين</strong></div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title"><i class="fas fa-exclamation-triangle"></i> تنبيهات هامة</div>
+                <div class="info-item">• تأكد من إرفاق صورة واضحة للتحويل.</div>
+                <div class="info-item">• أي محاولة تلاعب بالبيانات تؤدي لحظر الحساب.</div>
+                <div class="info-item">• كتابة الرقم المحول منه بدقة لسرعة القبول.</div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title"><i class="fas fa-headset"></i> الدعم الفني</div>
+                <p class="info-item">لأي استفسار أو مشكلة، تواصل معنا:</p>
+                <div class="contact-links">
+                    <a href="https://wa.me/201097622930" class="social-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i> واتساب
+                    </a>
+                    <a href="https://t.me/sebah234" class="social-btn telegram">
+                        <i class="fab fa-telegram"></i> تيليجرام
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <script>
+          const Toast = Swal.mixin({
+            toast: true, position: 'top-end', showConfirmButton: false, timer: 3000
+          });
+          {% for category, message in messages %}
+            Toast.fire({ icon: '{{ "success" if category == "success" else "info" }}', title: '{{ message }}' });
+          {% endfor %}
+        </script>
+      {% endif %}
+    {% endwith %}
+
+</body>
+</html>
